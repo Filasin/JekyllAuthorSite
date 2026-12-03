@@ -12,7 +12,7 @@ lead: "Sa promocija, iz studija, sa prijateljima i čitaocima."
     {%- assign thumb = "/assets/img/galerija/thumbs/" | append: p.picture_path -%}
     <figure style="margin:0">
       <a href="{{ full | relative_url | uri_escape }}" data-lightbox data-caption="{{ p.picture_header | escape }}">
-        <img src="{{ thumb | relative_url | uri_escape }}" alt="{{ p.picture_header | escape }}" loading="lazy" width="480" height="360">
+        <img src="{{ thumb | relative_url | uri_escape }}" alt="{{ p.picture_header | escape }}" loading="lazy" width="800" height="600">
       </a>
       <figcaption>{{ p.picture_header }}</figcaption>
     </figure>
