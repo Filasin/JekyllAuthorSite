@@ -34,13 +34,16 @@ body_class: home
 </section>
 
 <section class="container">
-  <p class="kicker center">Sve knjige</p>
-  <h2 class="section-title">Serija „Život na crticu“</h2>
-  <div class="book-grid">
-    {%- for b in books %}
-    {% include book-card.html book=b %}
+  <header class="section-head">
+    <h2>Serija „Život na crticu“</h2>
+    <a href="{{ '/knjige/' | relative_url }}">Sve knjige →</a>
+  </header>
+  <ol class="book-list">
+    {%- assign asc = site.books | sort: "number" -%}
+    {%- for b in asc %}
+    {% include book-row.html book=b %}
     {%- endfor %}
-  </div>
+  </ol>
 </section>
 
 {%- if site.data.shop.enabled %}
@@ -50,20 +53,30 @@ body_class: home
     <li><strong>Unesite adresu</strong><br><span class="muted">Šaljemo na adrese u Srbiji.</span></li>
     <li><strong>Platite pri preuzimanju</strong><br><span class="muted">Pouzećem, bez kartice i registracije.</span></li>
   </ol>
-  <p class="center"><a class="btn" href="{{ '/poruci/' | relative_url }}">Poruči knjige</a></p>
+  <p><a class="btn" href="{{ '/poruci/' | relative_url }}">Poruči knjige</a></p>
 </section>
 {%- endif %}
 
 <section class="band band-pad">
   <div class="container">
-    <p class="kicker center">Reči čitalaca</p>
-    <h2 class="section-title">Šta kažu o crticama</h2>
-    <div class="quote-grid">
+    <header class="section-head">
+      <h2>Reči čitalaca</h2>
+      <a href="{{ '/reci/' | relative_url }}">Svi utisci →</a>
+    </header>
+    <div class="quote-feature">
       {%- for q in featured %}
+      {%- if forloop.first %}
+      <figure class="quote quote-big">
+        <blockquote>{{ q.text | strip }}</blockquote>
+        <figcaption>— {{ q.author | strip }}</figcaption>
+      </figure>
+      <div class="quote-side">
+      {%- else %}
       {% include quote.html q=q %}
+      {%- endif %}
       {%- endfor %}
+      </div>
     </div>
-    <p class="center"><a class="btn btn-ghost" href="{{ '/reci/' | relative_url }}">Svi utisci</a></p>
   </div>
 </section>
 

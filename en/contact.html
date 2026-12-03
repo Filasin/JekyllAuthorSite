@@ -6,18 +6,10 @@ kicker: "Contact"
 lead: "For book events, interviews and collaboration."
 ---
 <section class="container narrow">
-  <div class="cards-3">
-    <div class="card">
-      <h3>Email</h3>
-      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-    </div>
-    <div class="card">
-      <h3>Social</h3>
-      <p>
-        <a href="https://instagram.com/{{ site.social.instagram }}" rel="me noopener">Instagram</a><br>
-        <a href="https://twitter.com/{{ site.social.twitter }}" rel="me noopener">X / Twitter</a><br>
-        <a href="https://facebook.com/{{ site.social.facebook }}" rel="me noopener">Facebook</a>
-      </p>
-    </div>
-  </div>
+  <dl class="contact-table">
+    <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+    <div><dt>Instagram</dt><dd><a href="https://instagram.com/{{ site.social.instagram }}" rel="me noopener">@{{ site.social.instagram }}</a></dd></div>
+    <div><dt>X / Twitter</dt><dd><a href="https://twitter.com/{{ site.social.twitter }}" rel="me noopener">@{{ site.social.twitter }}</a></dd></div>
+    <div><dt>Facebook</dt><dd><a href="https://facebook.com/{{ site.social.facebook }}" rel="me noopener">facebook.com/{{ site.social.facebook }}</a></dd></div>
+  </dl>
 </section>

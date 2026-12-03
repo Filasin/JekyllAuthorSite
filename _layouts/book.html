@@ -58,20 +58,20 @@ body_class: book
 
   {%- if quotes.size > 0 %}
   <section class="container">
-    <h2 class="section-title">Reči čitalaca</h2>
+    <header class="section-head"><h2>Reči čitalaca</h2></header>
     <div class="quote-grid">
       {%- for q in quotes limit: 6 %}
       {% include quote.html q=q %}
       {%- endfor %}
     </div>
     {%- if quotes.size > 6 %}
-    <p class="center"><a class="btn btn-ghost" href="{{ '/reci/' | relative_url }}#{{ page.slug }}">Svi utisci ({{ quotes.size }})</a></p>
+    <p><a class="btn btn-ghost" href="{{ '/reci/' | relative_url }}#{{ page.slug }}">Svi utisci ({{ quotes.size }})</a></p>
     {%- endif %}
   </section>
   {%- endif %}
 
   <section class="container">
-    <h2 class="section-title">Ostale knjige</h2>
+    <header class="section-head"><h2>Ostale knjige</h2></header>
     {%- assign others = site.books | sort: "number" | reverse -%}
     <div class="book-grid">
       {%- for o in others %}{% if o.slug != page.slug %}

@@ -6,25 +6,13 @@ kicker: "Kontakt"
 lead: "Za promocije, gostovanja, knjige i saradnju."
 ---
 <section class="container narrow">
-  <div class="cards-3">
-    <div class="card">
-      <h3>E-pošta</h3>
-      <p><a href="mailto:{{ site.email }}" translate="no">{{ site.email }}</a></p>
-    </div>
-    <div class="card">
-      <h3>Društvene mreže</h3>
-      <p translate="no">
-        <a href="https://instagram.com/{{ site.social.instagram }}" rel="me noopener">Instagram</a><br>
-        <a href="https://twitter.com/{{ site.social.twitter }}" rel="me noopener">X / Twitter</a><br>
-        <a href="https://facebook.com/{{ site.social.facebook }}" rel="me noopener">Facebook</a>
-      </p>
-    </div>
+  <dl class="contact-table">
+    <div><dt>E-pošta</dt><dd><a href="mailto:{{ site.email }}" translate="no">{{ site.email }}</a></dd></div>
+    <div><dt>Instagram</dt><dd><a href="https://instagram.com/{{ site.social.instagram }}" rel="me noopener" translate="no">@{{ site.social.instagram }}</a></dd></div>
+    <div><dt>X / Twitter</dt><dd><a href="https://twitter.com/{{ site.social.twitter }}" rel="me noopener" translate="no">@{{ site.social.twitter }}</a></dd></div>
+    <div><dt>Facebook</dt><dd><a href="https://facebook.com/{{ site.social.facebook }}" rel="me noopener" translate="no">facebook.com/{{ site.social.facebook }}</a></dd></div>
     {%- if site.data.shop.enabled %}
-    <div class="card">
-      <h3>Knjige</h3>
-      <p>Poručite preko sajta, uz plaćanje pouzećem.</p>
-      <p><a class="btn btn-small" href="{{ '/poruci/' | relative_url }}">Poruči</a></p>
-    </div>
+    <div><dt>Knjige</dt><dd><a href="{{ '/poruci/' | relative_url }}">Poruči preko sajta, plaćanje pouzećem →</a></dd></div>
     {%- endif %}
-  </div>
+  </dl>
 </section>

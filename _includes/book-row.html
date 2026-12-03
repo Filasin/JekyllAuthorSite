@@ -1,0 +1,11 @@
+{%- comment -%} Red u numerisanom spisku knjiga (početna). Parametar: book. {%- endcomment -%}
+{%- assign b = include.book -%}
+<li class="book-row">
+  <span class="book-row-num" aria-hidden="true">{% if b.number < 10 %}0{% endif %}{{ b.number }}</span>
+  <a class="book-row-cover" href="{{ b.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include book-cover.html book=b size="xs" %}</a>
+  <div class="book-row-text">
+    <h3><a href="{{ b.url | relative_url }}">{{ b.title }}</a></h3>
+    <p>{{ b.summary }}</p>
+  </div>
+  <span class="book-row-year">{{ b.year }}.</span>
+</li>
