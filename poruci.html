@@ -5,15 +5,16 @@ permalink: /poruci/
 en_url: /en/books/
 order_form: true
 sitemap: false
+robots: noindex
 ---
 {%- comment -%}
   Uključivanje poručivanja: u _data/shop.yml postaviti enabled: true.
   Dok je enabled: false, ova strana samo preusmerava na /knjige/ i nigde nije linkovana.
 {%- endcomment -%}
-{%- if site.data.shop.enabled %}
+{%- if site.data.shop.enabled or site.data.shop.preview %}
 <article class="page">
   <header class="page-head container narrow">
-    <p class="kicker">Plaćanje pouzećem</p>
+    <p class="kicker">{% if site.data.shop.enabled %}Plaćanje pouzećem{% else %}Pregled · nije u funkciji{% endif %}</p>
     <h1>Poruči knjige</h1>
     <p class="lead">Izaberite knjige, unesite adresu za dostavu i platite pri preuzimanju. Šaljemo na adrese u Srbiji.</p>
   </header>

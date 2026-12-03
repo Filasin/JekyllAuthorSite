@@ -1,26 +1,36 @@
 {%- assign shop = site.data.shop -%}
 {%- assign books = site.books | where: "available", true | sort: "number" -%}
 {%- if shop.test_mode or shop.web3forms_key == "" -%}{%- assign test = true -%}{%- else -%}{%- assign test = false -%}{%- endif -%}
+{%- if shop.enabled != true -%}{%- assign preview = true -%}{%- else -%}{%- assign preview = false -%}{%- endif -%}
+{%- if preview -%}{%- assign tag = "div" -%}{%- assign off = " disabled" -%}{%- else -%}{%- assign tag = "form" -%}{%- assign off = "" -%}{%- endif -%}
 
-{%- if test %}
+{%- if preview %}
+<div class="notice notice-preview" role="alert">
+  <strong>Poručivanje još nije u funkciji.</strong>
+  Ovo je samo pregled kako će poručivanje izgledati — preko ove strane trenutno <strong>nije moguće</strong> poručiti knjige i ništa se ne šalje.
+  Cene i poštarina su probne. Za pitanja o knjigama pišite na <a href="mailto:{{ site.email }}" translate="no">{{ site.email }}</a>.
+</div>
+{%- elsif test %}
 <div class="notice notice-test" role="status">
   <strong>TEST</strong> — poručivanje preko sajta još nije uključeno. Cene i poštarina su probne.
   Do tada knjige možete poručiti na <a href="mailto:{{ site.email }}" translate="no">{{ site.email }}</a>.
 </div>
 {%- endif %}
 
-<form id="order-form" class="order-form" method="post"
-      {% unless test %}action="https://api.web3forms.com/submit"{% endunless %}
+<{{ tag }} id="order-form" class="order-form{% if preview %} is-preview{% endif %}"{% unless preview %} method="post"{% endunless %}
+      {% unless test or preview %}action="https://api.web3forms.com/submit"{% endunless %}
       data-test="{{ test }}"
       data-currency="{{ shop.currency }}"
       data-shipping='{{ shop.shipping | jsonify }}'
       data-email="{{ site.email }}"
-      novalidate>
+      {% unless preview %}novalidate{% endunless %}>
+  {%- unless preview %}
   <input type="hidden" name="access_key" value="{{ shop.web3forms_key }}">
   <input type="hidden" name="subject" value="Nova porudžbina knjiga — sajt">
   <input type="hidden" name="from_name" value="Sajt Dejana Grujića">
   <input type="hidden" name="porudzbina" value="">
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  {%- endunless %}
 
   <fieldset class="order-books">
     <legend>1. Knjige</legend>
@@ -41,7 +51,7 @@
     <p class="field-error" id="err-books" hidden>Izaberite bar jednu knjigu.</p>
   </fieldset>
 
-  <fieldset>
+  <fieldset{{ off }}>
     <legend>2. Podaci za dostavu</legend>
     <div class="field-grid">
       <div class="field"><label for="ime">Ime i prezime *</label><input id="ime" name="ime" autocomplete="name" required></div>
@@ -64,6 +74,10 @@
     <p class="muted small">{{ shop.payment }} {{ shop.delivery_note }}</p>
   </fieldset>
 
+  {%- if preview %}
+  <p class="preview-stamp" role="note">Nije u funkciji — slanje porudžbina još nije uključeno</p>
+  {%- else %}
   <button class="btn btn-lg" type="submit">Pošalji porudžbinu</button>
   <div id="order-result" class="order-result" role="status" hidden></div>
-</form>
+  {%- endif %}
+</{{ tag }}>

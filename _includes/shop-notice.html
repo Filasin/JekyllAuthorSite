@@ -6,6 +6,7 @@
   <strong>Ordering through the website is coming soon.</strong> Until then, for questions about the books write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
   {%- else %}
   <strong>Poručivanje knjiga preko sajta uskoro počinje.</strong> Do tada, za pitanja o knjigama pišite na <a href="mailto:{{ site.email }}" translate="no">{{ site.email }}</a>.
+  {%- if site.data.shop.preview and include.compact == nil %} <a href="{{ '/poruci/' | relative_url }}">Pogledajte kako će izgledati poručivanje →</a>{% endif %}
   {%- endif %}
 </div>
 {%- endif -%}

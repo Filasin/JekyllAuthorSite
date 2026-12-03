@@ -3,6 +3,9 @@
 enabled: false
 # coming_soon: true → dok je enabled: false, prikazuje obaveštenje „Poručivanje uskoro počinje“.
 coming_soon: true
+# preview: true → dok je enabled: false, /poruci/ prikazuje IZGLED formulara, jasno označen kao
+# „nije u funkciji“, bez dugmeta za slanje i bez <form> elementa (ništa ne može da se pošalje).
+preview: true
 # TEST režim: dok je test_mode: true ili je web3forms_key prazan,
 # formular ne šalje porudžbine, a na strani stoji jasna oznaka TEST.
 test_mode: true
