@@ -1,0 +1,43 @@
+---
+title: "O autoru"
+wide: true
+permalink: /o-autoru/
+en_url: /en/about/
+kicker: "Biografija"
+heading: "Dejan Grujić"
+---
+{%- assign bio = site.data.biography -%}
+<section class="container">
+  <div class="about-grid">
+    <div class="sticky-side">
+      <figure class="portrait" style="margin:0">
+        <img src="{{ bio.photo.src | relative_url }}" alt="{{ bio.photo.alt }}" width="600" height="600" fetchpriority="high">
+      </figure>
+    </div>
+    <div class="prose">
+      <p class="lead">{{ bio.intro }}</p>
+      {%- for s in bio.sections %}
+      {%- if s.title %}<h2 id="{{ s.id }}">{{ s.title }}</h2>{% endif %}
+      {%- for p in s.paragraphs %}
+      <p>{{ p }}</p>
+      {%- endfor %}
+      {%- endfor %}
+      <p class="pull-quote">{{ bio.quote }}</p>
+
+      <h2 id="knjige">Knjige</h2>
+      <ul>
+        {%- assign books = site.books | sort: "number" -%}
+        {%- for b in books %}
+        <li><a href="{{ b.url | relative_url }}">{{ b.title }}</a> ({{ b.year }}.)</li>
+        {%- endfor %}
+      </ul>
+
+      <h2 id="mediji">U medijima</h2>
+      <ul class="link-list">
+        {%- for i in site.data.interviews %}
+        <li><span class="outlet" translate="no">{{ i.outlet }}</span><a href="{{ i.link }}" rel="noopener">{{ i.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

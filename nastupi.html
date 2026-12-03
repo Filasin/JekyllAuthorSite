@@ -1,0 +1,19 @@
+---
+title: "Nastupi"
+permalink: /nastupi/
+kicker: "Promocije i gostovanja"
+lead: "Promocije knjiga i javni nastupi."
+---
+<section class="container narrow">
+  <ol class="timeline">
+    {%- for e in site.data.nastupi %}
+    <li>
+      <p class="when">{{ e.date_label }}</p>
+      <h3>{{ e.title }}</h3>
+      <p class="muted">{{ e.place }}{% if e.people and e.people != "" %} · {{ e.people }}{% endif %}</p>
+      {%- if e.link %}<p><a href="{{ e.link }}" rel="noopener">{{ e.link_label }} →</a></p>{% endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+  <p class="muted">Želite da organizujete promociju ili gostovanje? <a href="{{ '/kontakt/' | relative_url }}">Kontakt →</a></p>
+</section>

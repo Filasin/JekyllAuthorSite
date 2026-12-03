@@ -2,18 +2,53 @@ photo:
   src: "assets/img/dejan_fotografija_cropped.jpg"
   alt: "Fotografija Dejana Grujića"
 
+intro: "Diplomirani glumac, radijski voditelj, spiker i novinar, a od 2020. godine i pisac. Više od trideset godina pred mikrofonom, kao voditelj živih emisija."
+
 sections:
-  - title: "Rani život i obrazovanje"
+  - id: zivot
+    title: "Rani život i obrazovanje"
     paragraphs:
-      - "Dejan Grujić, diplomirani glumac, voditelj, spiker, novinar, urednik, a sada i pisac ili bloger, ili kako vam drago rođen je u Peći, Kosovo i Metohija, 1969. godine."
+      - "Dejan Grujić rođen je u Peći, Kosovo i Metohija, 1969. godine."
       - "Osnovnu školu završio je u Aranđelovcu, srednju u Beogradu, a Akademiju umetnosti u Prištini. Na klasi prof. dr Vladimira Jevtovića diplomirao je glumu 1994. godine."
 
-  - title: "Profesionalna karijera"
+  - id: radio
+    title: "Radio"
     paragraphs:
-      - 'Tokom studija igrao je u Narodnom pozorištu u Prištini. Bio je organizator mnogobrojnih kulturno-umetničkih programa. Pisao je tekstove i komponovao muziku. Umeo je da svira harmoniku. Jedno vreme bio je usmeren ka pedagoškom radu sa mladima i decom u okviru dramskog studija u centru „Boro i Ramiz" u Prištini.'
-      - 'Posle rata kratko je radio u RTV „Toplica" u Prokuplju, a od oktobra 2001. godine se zaposlio na Radio Beogradu 202 gde i danas radi.'
+      - "Kao novinar i voditelj radio je u Radio Prištini od 1989. do 1999. godine. Posle rata kratko je radio u RTV „Toplica“ u Prokuplju, a od oktobra 2001. godine radi na Radio Beogradu 202, gde vodi jutarnji program „Ustanak“."
+      - "Od 2010. do oktobra 2018. godine svakog jutra u „Ustanku“ objavljivao je „Crtice 202“ — kratke, lične hroničarske komentare svakodnevice. Od tih tekstova nastala je serija knjiga „Život na crticu“."
+      - "U emisiji redovno predstavlja pisce i umetnike."
 
-  - paragraphs:
+  - id: glas
+    title: "Glas"
+    paragraphs:
+      - "Pozajmljivao je glas junacima crtanih filmova, među kojima je i Delfi, a bio je i narator u mnogim emisijama stranog dokumentarnog programa."
+
+  - id: gluma
+    title: "Gluma i rad sa mladima"
+    paragraphs:
+      - "Tokom studija igrao je u Narodnom pozorištu u Prištini. Bio je organizator mnogobrojnih kulturno-umetničkih programa, pisao je tekstove i komponovao muziku, a svira harmoniku."
+      - "Radio je sa decom i mladima u dramskom studiju u centru „Boro i Ramiz“ u Prištini, organizovao škole novinarstva, lepog govora i glume širom Srbije, a sa glumcima radi na kulturi scenskog govora u „Češkoj besedi“ u Beogradu."
+
+  - id: porodica
+    paragraphs:
       - "Ponosan je na Ljilju, Filipa i Anu."
 
-quote: 'Posebno priznanje mu predstavlja to što je svih 30 godina staža do sada proveo pred mikrofonom kao voditelj „živih emisija"'
+quote: "Posebno priznanje mu predstavlja to što je svih trideset godina staža proveo pred mikrofonom kao voditelj „živih emisija“."
+
+en:
+  intro: "Actor by training, radio host, announcer and journalist — and, since 2020, an author. More than thirty years behind the microphone, hosting live programmes."
+  sections:
+    - title: "Early life and education"
+      paragraphs:
+        - "Dejan Grujić was born in Peć, Kosovo and Metohija, in 1969."
+        - "He went to primary school in Aranđelovac and secondary school in Belgrade, and graduated in acting from the Academy of Arts in Priština in 1994, in the class of Prof. Dr Vladimir Jevtović."
+    - title: "Radio"
+      paragraphs:
+        - "He worked as a journalist and presenter at Radio Priština from 1989 to 1999, briefly at RTV Toplica in Prokuplje after the war, and since October 2001 at Radio Beograd 202, where he hosts the morning programme “Ustanak”."
+        - "From 2010 to October 2018 he presented the “Crtice 202” every morning on “Ustanak” — short, personal chronicles of everyday life. They grew into the “Život na crticu” book series."
+    - title: "Voice"
+      paragraphs:
+        - "He has voiced cartoon characters, among them Delfi, and narrated many foreign documentary programmes."
+    - title: "Theatre and teaching"
+      paragraphs:
+        - "As a student he performed at the National Theatre in Priština. He has run a drama studio for children and young people, organised schools of journalism, speech and acting across Serbia, and works with actors on stage speech at “Češka beseda” in Belgrade."

@@ -1,0 +1,26 @@
+---
+title: "Reči čitalaca"
+wide: true
+permalink: /reci/
+kicker: "Reči"
+lead: "Šta su o crticama i knjigama Dejana Grujića rekli čitaoci, prijatelji, pisci i kolege."
+---
+{%- assign books = site.books | sort: "number" -%}
+<section class="container">
+  {%- for b in books %}
+  {%- assign quotes = site.data.reci | where: "book", b.slug -%}
+  {%- if quotes.size > 0 %}
+  <div class="quote-group" id="{{ b.slug }}">
+    <div class="quote-group-head">
+      {% include book-cover.html book=b size="xs" %}
+      <h2 style="margin:0"><a href="{{ b.url | relative_url }}" style="color:inherit;text-decoration:none">{{ b.title }}</a></h2>
+    </div>
+    <div class="quote-grid">
+      {%- for q in quotes %}
+      {% include quote.html q=q %}
+      {%- endfor %}
+    </div>
+  </div>
+  {%- endif %}
+  {%- endfor %}
+</section>

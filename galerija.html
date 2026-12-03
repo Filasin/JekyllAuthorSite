@@ -1,0 +1,31 @@
+---
+title: "Galerija"
+wide: true
+permalink: /galerija/
+kicker: "Fotografije"
+lead: "Sa promocija, iz studija, sa prijateljima i čitaocima."
+---
+<section class="container">
+  <div class="gallery">
+    {%- for p in site.data.gallery_pictures %}
+    {%- assign full = "/assets/img/galerija/" | append: p.picture_path -%}
+    {%- assign thumb = "/assets/img/galerija/thumbs/" | append: p.picture_path -%}
+    <figure style="margin:0">
+      <a href="{{ full | relative_url | uri_escape }}" data-lightbox data-caption="{{ p.picture_header | escape }}">
+        <img src="{{ thumb | relative_url | uri_escape }}" alt="{{ p.picture_header | escape }}" loading="lazy" width="480" height="360">
+      </a>
+      <figcaption>{{ p.picture_header }}</figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+</section>
+
+<dialog id="lightbox" class="lightbox" aria-label="Fotografija">
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+  <button class="lb-btn lb-prev" type="button" aria-label="Prethodna">‹</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Sledeća">›</button>
+  <button class="lb-btn lb-close" type="button" aria-label="Zatvori">✕</button>
+</dialog>

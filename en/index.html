@@ -1,0 +1,38 @@
+---
+layout: default
+title: "Dejan Grujić — author, radio host, actor"
+permalink: /en/
+sr_url: /
+body_class: home
+---
+{%- assign books = site.books | sort: "number" | reverse -%}
+{%- assign latest = books.first -%}
+<section class="hero band">
+  <div class="container hero-inner">
+    <div>
+      <p class="kicker">New book · {{ latest.year }}</p>
+      <h1 lang="sr">{{ latest.title }}</h1>
+      <p class="lead">{{ latest.en_summary }}</p>
+      <p class="muted">The “Život na crticu” series grew out of “Crtice 202” — short morning chronicles of everyday life from the programme “Ustanak” on Radio Beograd 202. The books are written in Serbian.</p>
+      <div class="hero-actions">
+        <a class="btn btn-lg" href="{{ '/en/books/' | relative_url }}">The books</a>
+        <a class="btn btn-ghost" href="{{ '/en/about/' | relative_url }}">About the author</a>
+      </div>
+    </div>
+    <div class="hero-cover">
+      {% include book-cover.html book=latest size="lg" eager=true %}
+    </div>
+  </div>
+</section>
+
+<section class="container narrow">
+  <div class="about-teaser">
+    <img src="{{ site.data.biography.photo.src | relative_url }}" alt="Dejan Grujić" width="220" height="220" loading="lazy">
+    <div>
+      <p class="kicker">About</p>
+      <h2>Dejan Grujić</h2>
+      <p>{{ site.data.biography.en.intro }}</p>
+      <p><a href="{{ '/en/about/' | relative_url }}">Full biography →</a></p>
+    </div>
+  </div>
+</section>

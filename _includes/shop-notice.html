@@ -1,0 +1,11 @@
+{%- comment -%} Obaveštenje dok poručivanje nije uključeno (shop.enabled: false, shop.coming_soon: true). {%- endcomment -%}
+{%- if site.data.shop.enabled != true and site.data.shop.coming_soon -%}
+{%- assign lang = page.lang | default: "sr" -%}
+<div class="notice notice-soon{% if include.compact %} notice-compact{% endif %}" role="note">
+  {%- if lang == 'en' %}
+  <strong>Ordering through the website is coming soon.</strong> Until then, for questions about the books write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+  {%- else %}
+  <strong>Poručivanje knjiga preko sajta uskoro počinje.</strong> Do tada, za pitanja o knjigama pišite na <a href="mailto:{{ site.email }}" translate="no">{{ site.email }}</a>.
+  {%- endif %}
+</div>
+{%- endif -%}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+{%- assign lang = page.lang | default: "sr" -%}
+<html lang="{% if lang == 'en' %}en{% else %}sr-Latn{% endif %}" data-lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  {% seo %}
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap&subset=latin-ext,cyrillic">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {%- if page.lang == 'en' and page.sr_url %}
+  <link rel="alternate" hreflang="sr" href="{{ page.sr_url | absolute_url }}">
+  {%- elsif page.en_url %}
+  <link rel="alternate" hreflang="en" href="{{ page.en_url | absolute_url }}">
+  {%- endif %}
+  {% include analytics.html %}
+</head>
+<body class="page-{{ page.body_class | default: 'default' }}">
+  <a class="skip-link" href="#main">{% if lang == 'en' %}Skip to content{% else %}Preskoči na sadržaj{% endif %}</a>
+  {% include header.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  {%- if lang != 'en' %}
+  <script src="{{ '/assets/js/pismo.js' | relative_url }}" defer></script>
+  {%- endif %}
+  {%- if page.order_form %}
+  <script src="{{ '/assets/js/order.js' | relative_url }}" defer></script>
+  {%- endif %}
+</body>
+</html>

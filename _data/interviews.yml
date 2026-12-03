@@ -1,26 +1,37 @@
-- title:  'Književna radionica "Kordun"'
-  link:   http://skr.rs/Pdd
-
-- title:  Dejan Grujić - Radio ima novu budućnost
-  link:   http://skr.rs/Pdo
-
-- title:  Crtica sa Dejanom Grujićem - Kosmet je u svakome od nas, jeste i biće
-  link:   http://skr.rs/PdC
-
-- title:  Dijalozi o kulturi
-  link:   http://skr.rs/Pd1
-
-- title:  LIBERLAND
-  link:   http://skr.rs/PP1
-  
-- title:  Radio Beograd 2
-  link:   http://skr.rs/PPh
-
-- title:  MEDIASTART.INFO
-  link:   http://skr.rs/PPA
-
-- title:  'Portal „ČUDO"'
-  link:   http://skr.rs/PP9
-
-- title:  Kultura 381
-  link:   http://skr.rs/PP5
+# Stvarni tekstovi i intervjui (linkovi provereni 3.12.2026).
+- title: "Moje ’crtice’ su ožiljci koji podsećaju na to šta smo preživeli"
+  outlet: "MediaStart"
+  link: "https://www.mediastart.info/dejan-grujic-novinar-moje-crtice-su-oziljci-koji-podsecaju-na-to-sta-smo-preziveli/"
+- title: "„Život na crticu“ Dejana Grujića — priče iz naših života"
+  outlet: "MediaStart"
+  link: "https://www.mediastart.info/zivot-na-crticu-dejana-grujica-price-iz-nasih-zivota/"
+- title: "Intervju sa Dejanom Grujićem"
+  outlet: "Liberland Art"
+  link: "https://artliberland.com/grujicdejan/"
+- title: "Dejan Grujić „Život na crticu“"
+  outlet: "Ljiljana Šarac"
+  link: "https://ljiljanasarac.com/dejan-grujic-zivot-na-crticu/"
+- title: "Crtica sa Dejanom Grujićem — Kosmet je u svakome od nas, jeste i biće"
+  outlet: "UNS"
+  link: "http://www.uns.org.rs/sr/desk/vesti-iz-medija/106756/crtica-sa-dejanom-grujicem-kosmet-je-u-svakome-od-nas-jeste-i-bice.html"
+- title: "Dejan Grujić: Radio ima novu budućnost"
+  outlet: "MediaSfera"
+  link: "https://mediasfera.rs/2020/10/11/intervju-dejan-grujic-radio-ima-novu-buducnost/"
+- title: "„Život na crticu“ — knjiga Dejana Grujića koja vam lako ulazi pod kožu"
+  outlet: "Kultura 381"
+  link: "https://kultura381.com/zivot-na-crticu-knjiga-dejana-grujica-koja-vam-lako-ulazi-pod-kozu/"
+- title: "„Život na crticu“"
+  outlet: "Književna radionica „Kordun“"
+  link: "https://www.literaryworkshopkordun.com/cirilica/strana/1063/zivot-na-crticu"
+- title: "Intervju za portal „Čudo“"
+  outlet: "Čudo"
+  link: "https://www.cudo.rs/%d1%87%d1%83%d0%b4%d0%be-%d0%b8%d0%bd%d1%82%d0%b5%d1%80%d0%b2%d1%98%d1%83-%d0%bd%d0%be%d0%b2%d0%b8%d0%bd%d0%b0%d1%80-%d0%b8-%d0%b2%d0%be%d0%b4%d0%b8%d1%82%d0%b5%d1%99-%d1%80%d0%b1%d0%b3-%d0%b4%d0%b5/"
+- title: "Dnevni magazin kulture"
+  outlet: "Radio Beograd 2"
+  link: "https://www.rts.rs/radio/radio-beograd-2/4177123/dnevni-magazin-kulture-.html"
+- title: "Dijalozi o kulturi"
+  outlet: "YouTube"
+  link: "https://www.youtube.com/watch?v=ok0b7a1ISq8"
+- title: "„Drugi život na crticu“ Dejana Grujića"
+  outlet: "RTS Planeta"
+  link: "https://rtsplaneta.rs/video/2828377/drugi-zivot-na-crticu-dejana-grujica"

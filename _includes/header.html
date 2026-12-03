@@ -1,0 +1,37 @@
+{%- assign lang = page.lang | default: "sr" -%}
+{%- assign nav = site.data.nav[lang] -%}
+{%- if lang == 'en' -%}{%- assign home = '/en/' -%}{%- else -%}{%- assign home = '/' -%}{%- endif -%}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ home | relative_url }}" translate="no">
+      <span class="brand-name">Dejan Grujić</span>
+      <span class="brand-tag">{% if lang == 'en' %}Author · Radio host · Actor{% else %}pisac · radio · gluma{% endif %}</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="sr-only">{% if lang == 'en' %}Menu{% else %}Meni{% endif %}</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="{% if lang == 'en' %}Main{% else %}Glavni meni{% endif %}">
+      <ul>
+        {%- for item in nav %}
+        {%- assign item_url = item.url | relative_url -%}
+        <li><a href="{{ item_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+      <div class="nav-tools">
+        {%- if lang == 'en' %}
+        <a class="tool-btn" href="{{ page.sr_url | default: '/' | relative_url }}" hreflang="sr" lang="sr" translate="no">Srpski</a>
+        {%- else %}
+        <button class="tool-btn" type="button" id="pismo-toggle" translate="no" title="Ćirilica / latinica">Ћирилица</button>
+        <a class="tool-btn" href="{{ page.en_url | default: '/en/' | relative_url }}" hreflang="en" lang="en" translate="no">English</a>
+        {%- endif %}
+        <button class="tool-btn theme-toggle" type="button" id="theme-toggle" aria-label="{% if lang == 'en' %}Toggle dark mode{% else %}Svetla / tamna tema{% endif %}">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>

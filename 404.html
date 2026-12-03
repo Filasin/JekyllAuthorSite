@@ -1,11 +1,10 @@
 ---
-layout: default
-title: "Stranica nije pronađena (404)"
+title: "Strana nije pronađena"
 permalink: /404.html
+sitemap: false
+kicker: "Greška 404"
+lead: "Tražena strana ne postoji ili je premeštena."
 ---
-
-<section class="hero">
-  <h1 class="hero-title">404 — Stranica nije pronađena</h1>
-  <p class="lead">Izvinite, tražena stranica ne postoji. Vratite se na početnu ili koristite navigaciju iznad.</p>
-  <p><a class="btn btn-primary" href="{{ '/' | relative_url }}">Početna</a></p>
+<section class="container narrow">
+  <p><a class="btn" href="{{ '/' | relative_url }}">Početna</a> &nbsp; <a class="btn btn-ghost" href="{{ '/knjige/' | relative_url }}">Knjige</a></p>
 </section>

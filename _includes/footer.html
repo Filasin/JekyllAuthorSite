@@ -1,0 +1,16 @@
+{%- assign lang = page.lang | default: "sr" -%}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-name" translate="no">Dejan Grujić</p>
+      <p class="muted">{% if lang == 'en' %}Author of the “Život na crticu” series.{% else %}Autor serije knjiga „Život na crticu“.{% endif %}</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="mailto:{{ site.email }}" translate="no">{{ site.email }}</a></li>
+      <li><a href="https://instagram.com/{{ site.social.instagram }}" rel="me noopener" translate="no">Instagram</a></li>
+      <li><a href="https://twitter.com/{{ site.social.twitter }}" rel="me noopener" translate="no">X / Twitter</a></li>
+      <li><a href="https://facebook.com/{{ site.social.facebook }}" rel="me noopener" translate="no">Facebook</a></li>
+    </ul>
+    <p class="muted small">© {{ site.time | date: "%Y" }} Dejan Grujić{% if lang != 'en' and site.data.shop.enabled %} · <a href="{{ '/poruci/' | relative_url }}">Poruči knjige</a>{% endif %}</p>
+  </div>
+</footer>

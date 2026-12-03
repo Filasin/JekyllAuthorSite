@@ -1,0 +1,39 @@
+---
+layout: default
+title: "Knjige"
+permalink: /poruci/
+en_url: /en/books/
+order_form: true
+sitemap: false
+---
+{%- comment -%}
+  Uključivanje poručivanja: u _data/shop.yml postaviti enabled: true.
+  Dok je enabled: false, ova strana samo preusmerava na /knjige/ i nigde nije linkovana.
+{%- endcomment -%}
+{%- if site.data.shop.enabled %}
+<article class="page">
+  <header class="page-head container narrow">
+    <p class="kicker">Plaćanje pouzećem</p>
+    <h1>Poruči knjige</h1>
+    <p class="lead">Izaberite knjige, unesite adresu za dostavu i platite pri preuzimanju. Šaljemo na adrese u Srbiji.</p>
+  </header>
+  <section class="container narrow">
+    {% include order-form.html %}
+  </section>
+</article>
+{%- elsif site.data.shop.coming_soon %}
+<article class="page">
+  <header class="page-head container narrow">
+    <h1>Poručivanje knjiga</h1>
+  </header>
+  <section class="container narrow">
+    {% include shop-notice.html %}
+    <p><a class="btn btn-ghost" href="{{ '/knjige/' | relative_url }}">Pogledaj knjige</a></p>
+  </section>
+</article>
+{%- else %}
+<meta http-equiv="refresh" content="0; url={{ '/knjige/' | relative_url }}">
+<section class="container narrow">
+  <p><a href="{{ '/knjige/' | relative_url }}">Knjige →</a></p>
+</section>
+{%- endif %}

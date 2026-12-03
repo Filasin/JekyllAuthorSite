@@ -1,0 +1,22 @@
+# Podešavanja porudžbine.
+# enabled: false → na sajtu nema cena, dugmadi „Poruči“ ni strane za porudžbinu.
+enabled: false
+# coming_soon: true → dok je enabled: false, prikazuje obaveštenje „Poručivanje uskoro počinje“.
+coming_soon: true
+# TEST režim: dok je test_mode: true ili je web3forms_key prazan,
+# formular ne šalje porudžbine, a na strani stoji jasna oznaka TEST.
+test_mode: true
+web3forms_key: ""        # besplatan ključ sa https://web3forms.com (stiže na e-mail autora)
+currency: "RSD"
+
+# Poštarina prema ukupnom broju knjiga u porudžbini (TEST vrednosti — zameniti pravim).
+shipping:
+  - max_books: 1
+    price: 400
+  - max_books: 3
+    price: 500
+  - max_books: 99
+    price: 600
+
+payment: "Plaćanje pouzećem (gotovinom kuriru/poštaru pri preuzimanju)."
+delivery_note: "Knjige šaljemo poštom na adrese u Srbiji, obično u roku od nekoliko radnih dana."

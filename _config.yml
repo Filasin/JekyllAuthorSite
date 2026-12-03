@@ -1,92 +1,65 @@
 title: "Dejan Grujić"
-tagline: "Radio Beograd 202 • Glumac • Pisac"
+tagline: "Pisac, radijski voditelj, glumac"
 description: >-
-  Dejan Grujić — radio voditelj (Radio Beograd 202, „Ustanak“), glumac i pisac. Ovaj sajt je urednički pregled radova, emisija i nastupa. Zamenska biografija — zameniti stvarnim podacima.
+  Dejan Grujić — pisac knjiga „Život na crticu“, „Drugi život na crticu“ i
+  „Treći život na crticu“, voditelj jutarnjeg programa „Ustanak“ na Radio
+  Beogradu 202 i diplomirani glumac.
 author: "Dejan Grujić"
 email: "dgrujic@gmail.com"
-lang: "sr-RS"
+lang: "sr-Latn"
+locale: "sr_RS"
 
-# GitHub Pages project site settings
+# GitHub Pages project site (bez sopstvenog domena)
 url: "https://filasin.github.io"
 baseurl: "/JekyllAuthorSite"
 
-# Analytics
 google_analytics: G-YVGY1HEXS0
 
-# Social
+social:
+  twitter: "voditelj202"
+  instagram: "grujic202"
+  facebook: "grujic"
+
 twitter:
   username: voditelj202
-  card: summary
+  card: summary_large_image
 
-# Plugins supported by GitHub Pages
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
-# Collections for maintainable content
-collections:
-  radio:
-    output: true
-    permalink: /radio/:title/
-  acting:
-    output: true
-    permalink: /acting/:title/
-  writing:
-    output: true
-    permalink: /writing/:title/
-  press:
-    output: true
-    permalink: /press/:title/
+markdown: kramdown
+permalink: pretty
 
-# Defaults to ensure titles/descriptions exist
+collections:
+  books:
+    output: true
+    permalink: /knjige/:slug/
+
 defaults:
   - scope:
       path: ""
     values:
       layout: page
+      lang: sr
       image: "/assets/img/dejan_fotografija_cropped.jpg"
-      seo:
-        type: "Person"
+  - scope:
+      path: ""
+      type: books
+    values:
+      layout: book
+      en_url: /en/books/
+  - scope:
+      path: "en"
+    values:
+      lang: en
 
-# Build settings
-markdown: kramdown
-remote_theme: hydecorp/hydejack
 exclude:
+  - docs
+  - scripts
+  - Gemfile
+  - Gemfile.lock
+  - README.md
   - node_modules
   - vendor
   - .bundle
-
-# Navigation menu (Hydejack)
-menu:
-  - title: "Biografija"
-    url: "/biography/"
-  - title: "Radio"
-    url: "/radio/"
-  - title: "Gluma"
-    url: "/acting/"
-  - title: "Pisanje"
-    url: "/writing/"
-  - title: "Press"
-    url: "/press/"
-  - title: "Crtica"
-    url: "/editorial/"
-  - title: "Galerija"
-    url: "/gallery/"
-  - title: "Reči"
-    url: "/quotes/"
-  - title: "Kontakt"
-    url: "/contact/"
-
-# Hydejack options (minimal)
-hydejack:
-  no_page_meta: false
-  accent_color: "#1565c0"
-
-# Logo and favicon
-# logo: /assets/img/logo-white.png
-favicon: /assets/img/favicon.png
-
-# Language toggle config
-serbian_script_toggle:
-  default: latin
-  storage_key: "serbianScriptPreference"

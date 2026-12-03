@@ -1,0 +1,16 @@
+{%- comment -%}
+  Korica knjige. Parametri: book, size ("sm" | "lg"), eager (true za prvu sliku na strani).
+  Ako knjiga nema sliku korice, crta se korica u CSS-u (isti stil kao serija).
+{%- endcomment -%}
+{%- assign b = include.book -%}
+<figure class="cover cover-{{ include.size | default: 'sm' }}">
+  {%- if b.cover and b.cover != "" %}
+  <img src="{{ b.cover | relative_url }}" alt="Korica knjige „{{ b.title }}“" width="640" height="900"{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  {%- else %}
+  <div class="cover-drawn" role="img" aria-label="Korica knjige „{{ b.title }}“">
+    <span class="cover-drawn-title">{{ b.title | upcase }}</span>
+    <span class="cover-drawn-radio" aria-hidden="true"></span>
+    <span class="cover-drawn-author" translate="no">Dejan Grujić</span>
+  </div>
+  {%- endif %}
+</figure>

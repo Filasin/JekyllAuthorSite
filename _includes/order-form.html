@@ -1,0 +1,69 @@
+{%- assign shop = site.data.shop -%}
+{%- assign books = site.books | where: "available", true | sort: "number" -%}
+{%- if shop.test_mode or shop.web3forms_key == "" -%}{%- assign test = true -%}{%- else -%}{%- assign test = false -%}{%- endif -%}
+
+{%- if test %}
+<div class="notice notice-test" role="status">
+  <strong>TEST</strong> — poručivanje preko sajta još nije uključeno. Cene i poštarina su probne.
+  Do tada knjige možete poručiti na <a href="mailto:{{ site.email }}" translate="no">{{ site.email }}</a>.
+</div>
+{%- endif %}
+
+<form id="order-form" class="order-form" method="post"
+      {% unless test %}action="https://api.web3forms.com/submit"{% endunless %}
+      data-test="{{ test }}"
+      data-currency="{{ shop.currency }}"
+      data-shipping='{{ shop.shipping | jsonify }}'
+      data-email="{{ site.email }}"
+      novalidate>
+  <input type="hidden" name="access_key" value="{{ shop.web3forms_key }}">
+  <input type="hidden" name="subject" value="Nova porudžbina knjiga — sajt">
+  <input type="hidden" name="from_name" value="Sajt Dejana Grujića">
+  <input type="hidden" name="porudzbina" value="">
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <fieldset class="order-books">
+    <legend>1. Knjige</legend>
+    {%- for b in books %}
+    <div class="order-book" data-slug="{{ b.slug }}" data-title="{{ b.title }}" data-price="{{ b.price }}">
+      {% include book-cover.html book=b size="xs" %}
+      <div class="order-book-info">
+        <label for="qty-{{ b.slug }}">{{ b.title }}</label>
+        <span class="muted">{{ b.price }} {{ shop.currency }}</span>
+      </div>
+      <div class="qty">
+        <button type="button" class="qty-btn" data-step="-1" aria-label="Manje: {{ b.title }}">−</button>
+        <input id="qty-{{ b.slug }}" name="kolicina_{{ b.slug | replace: '-', '_' }}" type="number" inputmode="numeric" min="0" max="50" value="0">
+        <button type="button" class="qty-btn" data-step="1" aria-label="Više: {{ b.title }}">+</button>
+      </div>
+    </div>
+    {%- endfor %}
+    <p class="field-error" id="err-books" hidden>Izaberite bar jednu knjigu.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Podaci za dostavu</legend>
+    <div class="field-grid">
+      <div class="field"><label for="ime">Ime i prezime *</label><input id="ime" name="ime" autocomplete="name" required></div>
+      <div class="field"><label for="telefon">Telefon *</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" required pattern="[0-9 +/()\-]{6,}"></div>
+      <div class="field field-wide"><label for="adresa">Ulica i broj *</label><input id="adresa" name="adresa" autocomplete="street-address" required></div>
+      <div class="field"><label for="mesto">Mesto *</label><input id="mesto" name="mesto" autocomplete="address-level2" required></div>
+      <div class="field"><label for="postanski_broj">Poštanski broj *</label><input id="postanski_broj" name="postanski_broj" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}"></div>
+      <div class="field field-wide"><label for="email">E-mail <span class="muted">(za potvrdu porudžbine, nije obavezno)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+      <div class="field field-wide"><label for="napomena">Napomena <span class="muted">(npr. posveta, vreme dostave)</span></label><textarea id="napomena" name="napomena" rows="3"></textarea></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="order-summary" aria-live="polite">
+    <legend>3. Pregled</legend>
+    <dl>
+      <div><dt>Knjige</dt><dd id="sum-books">0 {{ shop.currency }}</dd></div>
+      <div><dt>Poštarina</dt><dd id="sum-shipping">—</dd></div>
+      <div class="total"><dt>Ukupno za plaćanje pouzećem</dt><dd id="sum-total">0 {{ shop.currency }}</dd></div>
+    </dl>
+    <p class="muted small">{{ shop.payment }} {{ shop.delivery_note }}</p>
+  </fieldset>
+
+  <button class="btn btn-lg" type="submit">Pošalji porudžbinu</button>
+  <div id="order-result" class="order-result" role="status" hidden></div>
+</form>

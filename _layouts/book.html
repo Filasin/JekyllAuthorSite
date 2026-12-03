@@ -1,0 +1,82 @@
+---
+layout: default
+body_class: book
+---
+{%- assign b = page -%}
+{%- assign quotes = site.data.reci | where: "book", page.slug -%}
+{%- assign events = site.data.nastupi | where: "book", page.slug -%}
+<article class="book">
+  <section class="book-hero">
+    <div class="container book-hero-inner">
+      <div class="book-covers">
+        {% include book-cover.html book=b size="lg" eager=true %}
+        {%- if b.cover_back %}
+        <figure class="cover cover-back">
+          <img src="{{ b.cover_back | relative_url }}" alt="Zadnja korica knjige „{{ b.title }}“" loading="lazy" width="290" height="400">
+        </figure>
+        {%- endif %}
+      </div>
+      <div class="book-info">
+        <p class="kicker">Knjiga {{ b.number }} · {{ b.year }}.</p>
+        <h1>{{ b.title }}</h1>
+        <p class="lead">{{ b.summary }}</p>
+        {%- if site.data.shop.enabled and b.available %}
+        <p class="buy-row">
+          <span class="price price-lg">{{ b.price }} {{ site.data.shop.currency }}</span>
+          <a class="btn" href="{{ '/poruci/' | relative_url }}?knjiga={{ b.slug }}">Poruči — plaćanje pouzećem</a>
+        </p>
+        {%- elsif site.data.shop.enabled %}
+        <p class="muted">Knjiga trenutno nije u prodaji.</p>
+        {%- else %}
+        {% include shop-notice.html %}
+        {%- endif %}
+        <dl class="book-facts">
+          <div><dt>Izdavač</dt><dd>{{ b.publisher }}</dd></div>
+          <div><dt>Godina</dt><dd>{{ b.year }}.</dd></div>
+          <div><dt>Format</dt><dd>{{ b.format }}, {{ b.binding }}</dd></div>
+          <div><dt>Pismo</dt><dd>{{ b.script }}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="container narrow prose">
+    <h2>O knjizi</h2>
+    {{ content }}
+  </section>
+
+  {%- if events.size > 0 %}
+  <section class="container narrow">
+    <h2>Promocije</h2>
+    <ul class="event-list">
+      {%- for e in events %}
+      <li><strong>{{ e.date_label }}</strong> — {{ e.title }}, {{ e.place }}{% if e.link %} · <a href="{{ e.link }}" rel="noopener">{{ e.link_label }}</a>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if quotes.size > 0 %}
+  <section class="container">
+    <h2 class="section-title">Reči čitalaca</h2>
+    <div class="quote-grid">
+      {%- for q in quotes limit: 6 %}
+      {% include quote.html q=q %}
+      {%- endfor %}
+    </div>
+    {%- if quotes.size > 6 %}
+    <p class="center"><a class="btn btn-ghost" href="{{ '/reci/' | relative_url }}#{{ page.slug }}">Svi utisci ({{ quotes.size }})</a></p>
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  <section class="container">
+    <h2 class="section-title">Ostale knjige</h2>
+    {%- assign others = site.books | sort: "number" | reverse -%}
+    <div class="book-grid">
+      {%- for o in others %}{% if o.slug != page.slug %}
+      {% include book-card.html book=o %}
+      {%- endif %}{% endfor %}
+    </div>
+  </section>
+</article>

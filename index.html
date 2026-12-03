@@ -1,0 +1,92 @@
+---
+layout: default
+title: "Dejan Grujić — pisac, radio voditelj, glumac"
+permalink: /
+en_url: /en/
+body_class: home
+---
+{%- assign books = site.books | sort: "number" | reverse -%}
+{%- assign latest = books.first -%}
+{%- assign featured = site.data.reci | where: "featured", true -%}
+
+<section class="hero band">
+  <div class="container hero-inner">
+    <div>
+      <p class="kicker">Nova knjiga · {{ latest.year }}.</p>
+      <h1>{{ latest.title }}</h1>
+      <p class="lead">{{ latest.summary }}</p>
+      <p class="muted">Serija „Život na crticu“ nastala je iz „Crtica 202“ — kratkih jutarnjih komentara svakodnevice iz emisije „Ustanak“ na Radio Beogradu 202.</p>
+      <div class="hero-actions">
+        {%- if site.data.shop.enabled %}
+        <a class="btn btn-lg" href="{{ '/poruci/' | relative_url }}?knjiga={{ latest.slug }}">Poruči — plaćanje pouzećem</a>
+        <a class="btn btn-ghost" href="{{ latest.url | relative_url }}">O knjizi</a>
+        {%- else %}
+        <a class="btn btn-lg" href="{{ latest.url | relative_url }}">O knjizi</a>
+        <a class="btn btn-ghost" href="{{ '/knjige/' | relative_url }}">Sve knjige</a>
+        {%- endif %}
+      </div>
+      {% include shop-notice.html compact=true %}
+    </div>
+    <div class="hero-cover">
+      {% include book-cover.html book=latest size="lg" eager=true %}
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <p class="kicker center">Sve knjige</p>
+  <h2 class="section-title">Serija „Život na crticu“</h2>
+  <div class="book-grid">
+    {%- for b in books %}
+    {% include book-card.html book=b %}
+    {%- endfor %}
+  </div>
+</section>
+
+{%- if site.data.shop.enabled %}
+<section class="container">
+  <ol class="steps">
+    <li><strong>Izaberite knjige</strong><br><span class="muted">Jednu, dve ili sve tri.</span></li>
+    <li><strong>Unesite adresu</strong><br><span class="muted">Šaljemo na adrese u Srbiji.</span></li>
+    <li><strong>Platite pri preuzimanju</strong><br><span class="muted">Pouzećem, bez kartice i registracije.</span></li>
+  </ol>
+  <p class="center"><a class="btn" href="{{ '/poruci/' | relative_url }}">Poruči knjige</a></p>
+</section>
+{%- endif %}
+
+<section class="band band-pad">
+  <div class="container">
+    <p class="kicker center">Reči čitalaca</p>
+    <h2 class="section-title">Šta kažu o crticama</h2>
+    <div class="quote-grid">
+      {%- for q in featured %}
+      {% include quote.html q=q %}
+      {%- endfor %}
+    </div>
+    <p class="center"><a class="btn btn-ghost" href="{{ '/reci/' | relative_url }}">Svi utisci</a></p>
+  </div>
+</section>
+
+<section class="container narrow">
+  <div class="about-teaser">
+    <img src="{{ site.data.biography.photo.src | relative_url }}" alt="{{ site.data.biography.photo.alt }}" width="220" height="220" loading="lazy">
+    <div>
+      <p class="kicker">O autoru</p>
+      <h2>Dejan Grujić</h2>
+      <p>{{ site.data.biography.intro }}</p>
+      <p><a href="{{ '/o-autoru/' | relative_url }}">Cela biografija →</a> &nbsp; <a href="{{ '/nastupi/' | relative_url }}">Nastupi i promocije →</a></p>
+    </div>
+  </div>
+</section>
+
+{%- assign c = site.data.crtice.first -%}
+{%- if c %}
+<section class="container narrow">
+  <p class="kicker">Crtica</p>
+  <article class="crtica">
+    <p class="crtica-date">{{ c.date }}</p>
+    <p>{{ c.paragraphs.first.text | truncatewords: 70 }}</p>
+    <a href="{{ '/crtice/' | relative_url }}">Pročitaj crtice →</a>
+  </article>
+</section>
+{%- endif %}

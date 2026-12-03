@@ -1,0 +1,34 @@
+---
+title: "About"
+wide: true
+permalink: /en/about/
+sr_url: /o-autoru/
+kicker: "Biography"
+heading: "Dejan Grujić"
+---
+{%- assign bio = site.data.biography -%}
+<section class="container">
+  <div class="about-grid">
+    <div class="sticky-side">
+      <figure class="portrait" style="margin:0">
+        <img src="{{ bio.photo.src | relative_url }}" alt="Dejan Grujić" width="600" height="600" fetchpriority="high">
+      </figure>
+    </div>
+    <div class="prose">
+      <p class="lead">{{ bio.en.intro }}</p>
+      {%- for s in bio.en.sections %}
+      <h2>{{ s.title }}</h2>
+      {%- for p in s.paragraphs %}
+      <p>{{ p }}</p>
+      {%- endfor %}
+      {%- endfor %}
+      <h2>Books</h2>
+      <ul>
+        {%- assign books = site.books | sort: "number" -%}
+        {%- for b in books %}
+        <li><a href="{{ b.url | relative_url }}" lang="sr">{{ b.title }}</a> ({{ b.year }}, IK Liberland, Belgrade)</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+{%- assign b = include.book -%}
+{%- assign lang = page.lang | default: "sr" -%}
+<article class="book-card">
+  <a class="book-card-link" href="{{ b.url | relative_url }}">
+    {% include book-cover.html book=b size="sm" %}
+    <h3 class="book-card-title">{{ b.title }}</h3>
+  </a>
+  <p class="book-card-meta">{{ b.year }}{% if lang == 'en' %} · in Serbian{% endif %}</p>
+  <p class="book-card-summary">{% if lang == 'en' %}{{ b.en_summary }}{% else %}{{ b.summary }}{% endif %}</p>
+  {%- if lang != 'en' and site.data.shop.enabled %}
+  <p class="book-card-buy">
+    {%- if b.available %}
+    <span class="price">{{ b.price }} {{ site.data.shop.currency }}</span>
+    <a class="btn btn-small" href="{{ '/poruci/' | relative_url }}?knjiga={{ b.slug }}">Poruči</a>
+    {%- else %}
+    <span class="muted">Trenutno nije u prodaji</span>
+    {%- endif %}
+  </p>
+  {%- endif %}
+</article>
