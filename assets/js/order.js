@@ -85,9 +85,9 @@
     return "<h3>Hvala! Porudžbina je primljena.</h3>" +
       "<p>Broj porudžbine: <strong>" + esc(no) + "</strong> — sačuvajte ga.</p>" +
       "<pre>" + esc(summary) + "</pre>" +
-      "<p><strong>Šta sledi:</strong> u roku od 1–2 radna dana pozvaćemo vas na upisani telefon da potvrdimo porudžbinu" +
-      (email ? ", a potvrdu ćemo poslati i na " + esc(email) : "") +
-      ". Knjige šaljemo poštom tek posle potvrde, a plaćate ih poštaru pri preuzimanju.</p>" +
+      "<p><strong>Šta sledi:</strong> u roku od 1–2 radna dana poslaćemo vam potvrdu porudžbine" +
+      (email ? " na " + esc(email) : " e-mailom") +
+      ". Ako ne stigne, pogledajte i folder Spam. Knjige šaljemo poštom tek posle potvrde, a plaćate ih poštaru pri preuzimanju.</p>" +
       '<p><button type="button" class="btn btn-ghost btn-small" onclick="window.print()">Odštampaj / sačuvaj potvrdu</button></p>';
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
