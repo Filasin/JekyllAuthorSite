@@ -8,7 +8,8 @@ binding: "meki povez"
 script: "latinica"
 price: 899
 available: true
-cover: ""
+cover: /assets/img/knjige/drugi-zivot-na-crticu.jpg
+image: /assets/img/knjige/drugi-zivot-na-crticu.jpg
 summary: "Nastavak — crtice o događajima u Srbiji od novembra 2011. do proleća 2013. godine."
 en_summary: "The sequel — crtice about life in Serbia from November 2011 to spring 2013."
 ---

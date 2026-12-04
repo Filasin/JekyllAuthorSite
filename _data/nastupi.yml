@@ -16,6 +16,15 @@
   link_label: "Snimak na RTS Planeti"
   book: zivot-na-crticu
 - date: ""
+  date_label: "Niš"
+  title: "Predstavljanje knjige „Život na crticu“ (2. izdanje)"
+  place: "Studentski kulturni centar Niš"
+  people: ""
+  link: ""
+  link_label: ""
+  book: zivot-na-crticu
+  photo: "/assets/img/galerija/thumbs/Zivot na crticu SKC Nis.jpg"
+- date: ""
   date_label: "Zvornik"
   title: "Promocija dve knjige Dejana Grujića"
   place: "Zvornik"

@@ -289,6 +289,7 @@ section { margin-block: clamp(3.5rem, 8vw, 6.5rem); }
 .timeline h3 { margin: 0 0 .3rem; }
 .timeline p { margin: 0 0 .3rem; }
 @media (max-width: 640px) { .timeline li { grid-template-columns: 1fr; } .timeline .when, .timeline li > * { grid-column: 1; grid-row: auto; } }
+.event-photo { margin: .75rem 0 .4rem; border-radius: 6px; width: 100%; max-width: 520px; }
 .event-list { padding-left: 1.2rem; }
 
 /* ---------- crtice ---------- */

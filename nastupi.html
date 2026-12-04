@@ -12,7 +12,8 @@ description: "Promocije knjiga i javni nastupi."
       <p class="when">{{ e.date_label }}</p>
       <h3>{{ e.title }}</h3>
       <p class="muted">{{ e.place }}{% if e.people and e.people != "" %} · {{ e.people }}{% endif %}</p>
-      {%- if e.link %}<p><a href="{{ e.link }}" rel="noopener">{{ e.link_label }} →</a></p>{% endif %}
+      {%- if e.photo and e.photo != "" %}<img class="event-photo" src="{{ e.photo | relative_url | uri_escape }}" alt="{{ e.title | escape }}, {{ e.place | escape }}" loading="lazy" width="800" height="360">{% endif %}
+      {%- if e.link and e.link != "" %}<p><a href="{{ e.link }}" rel="noopener">{{ e.link_label }} →</a></p>{% endif %}
     </li>
     {%- endfor %}
   </ol>
