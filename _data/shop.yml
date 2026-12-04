@@ -12,14 +12,23 @@ test_mode: true
 web3forms_key: ""        # besplatan ključ sa https://web3forms.com (stiže na e-mail autora)
 currency: "RSD"
 
-# Poštarina prema ukupnom broju knjiga u porudžbini (TEST vrednosti — zameniti pravim).
+# Poštarina prema ukupnom broju knjiga u porudžbini.
+# Izvor: kalkulator Pošte Srbije, „Otkupno pismo“ (pouzeće), 4.12.2026, računato sa 350 g po knjizi
+# (knjige su 244 g, 256 g i 304 g + koverta). Cena = poštarina + naknada za prenos otkupnine,
+# zaokruženo naviše:  1: 329+85   2: 384+105   3: 440+127   4: 446+150   5: 455+172 RSD.
+# Pismo može imati najviše 2 kg, pa je preko sajta moguće poručiti najviše 5 knjiga.
+max_books: 5
 shipping:
   - max_books: 1
-    price: 400
+    price: 420
+  - max_books: 2
+    price: 490
   - max_books: 3
-    price: 500
-  - max_books: 99
+    price: 570
+  - max_books: 4
     price: 600
+  - max_books: 5
+    price: 630
 
 payment: "Plaćanje pouzećem (gotovinom kuriru/poštaru pri preuzimanju)."
 delivery_note: "Knjige šaljemo poštom na adrese u Srbiji, obično u roku od nekoliko radnih dana."

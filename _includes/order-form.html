@@ -8,7 +8,7 @@
 <div class="notice notice-preview" role="alert">
   <strong>Poručivanje još nije u funkciji.</strong>
   Ovo je samo pregled kako će poručivanje izgledati — preko ove strane trenutno <strong>nije moguće</strong> poručiti knjige i ništa se ne šalje.
-  Cene i poštarina su probne. Za pitanja o knjigama pišite na <a href="mailto:{{ site.email }}" translate="no">{{ site.email }}</a>.
+  Cene su probne, a poštarina je okvirna. Za pitanja o knjigama pišite na <a href="mailto:{{ site.email }}" translate="no">{{ site.email }}</a>.
 </div>
 {%- elsif test %}
 <div class="notice notice-test" role="status">
@@ -22,6 +22,7 @@
       data-test="{{ test }}"
       data-currency="{{ shop.currency }}"
       data-shipping='{{ shop.shipping | jsonify }}'
+      data-max-books="{{ shop.max_books | default: 99 }}"
       data-email="{{ site.email }}"
       {% unless preview %}novalidate{% endunless %}>
   {%- unless preview %}
@@ -49,6 +50,7 @@
     </div>
     {%- endfor %}
     <p class="field-error" id="err-books" hidden>Izaberite bar jednu knjigu.</p>
+    <p class="field-error" id="err-many" hidden>Preko sajta je moguće poručiti najviše {{ shop.max_books }} knjiga odjednom. Za veću porudžbinu pišite na <a href="mailto:{{ site.email }}" translate="no">{{ site.email }}</a>.</p>
   </fieldset>
 
   <fieldset{{ off }}>

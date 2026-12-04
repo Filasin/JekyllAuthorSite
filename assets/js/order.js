@@ -11,6 +11,8 @@
   var rows = Array.prototype.slice.call(form.querySelectorAll(".order-book"));
   var result = document.getElementById("order-result");
   var errBooks = document.getElementById("err-books");
+  var errMany = document.getElementById("err-many");
+  var maxBooks = parseInt(form.dataset.maxBooks, 10) || 99;
 
   function fmt(n) { return n.toLocaleString("sr-RS") + " " + currency; }
   function qtyOf(row) {
@@ -39,8 +41,10 @@
   function render() {
     var t = totals();
     document.getElementById("sum-books").textContent = fmt(t.books);
-    document.getElementById("sum-shipping").textContent = t.count ? fmt(t.ship) : "—";
-    document.getElementById("sum-total").textContent = fmt(t.total);
+    var tooMany = t.count > maxBooks;
+    document.getElementById("sum-shipping").textContent = !t.count ? "—" : tooMany ? "po dogovoru" : fmt(t.ship);
+    document.getElementById("sum-total").textContent = tooMany ? "—" : fmt(t.total);
+    if (errMany) errMany.hidden = !tooMany;
     if (t.count > 0) errBooks.hidden = true;
     return t;
   }
@@ -77,6 +81,7 @@
     var t = render();
     var ok = true;
     if (t.count === 0) { errBooks.hidden = false; ok = false; }
+    if (t.count > maxBooks) ok = false;
     form.querySelectorAll("input[required], textarea[required]").forEach(function (el) {
       var valid = el.checkValidity();
       el.setAttribute("aria-invalid", valid ? "false" : "true");
