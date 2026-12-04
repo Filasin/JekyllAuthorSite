@@ -11,9 +11,9 @@ email: "dgrujic@gmail.com"
 lang: "sr-Latn"
 locale: "sr_RS"
 
-# GitHub Pages project site (bez sopstvenog domena)
-url: "https://filasin.github.io"
-baseurl: "/JekyllAuthorSite"
+# Sopstveni domen (GitHub Pages + CNAME fajl)
+url: "https://dejangrujic.org"
+baseurl: ""
 
 google_analytics: G-YVGY1HEXS0
 
