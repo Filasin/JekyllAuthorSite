@@ -61,7 +61,7 @@
       <div class="field field-wide"><label for="adresa">Ulica i broj *</label><input id="adresa" name="adresa" autocomplete="street-address" required></div>
       <div class="field"><label for="mesto">Mesto *</label><input id="mesto" name="mesto" autocomplete="address-level2" required></div>
       <div class="field"><label for="postanski_broj">Poštanski broj *</label><input id="postanski_broj" name="postanski_broj" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}"></div>
-      <div class="field field-wide"><label for="email">E-mail <span class="muted">(za potvrdu porudžbine, nije obavezno)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+      <div class="field field-wide"><label for="email">E-mail <span class="muted">(preporučeno — na njega stiže potvrda porudžbine)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
       <div class="field field-wide"><label for="napomena">Napomena <span class="muted">(npr. posveta, vreme dostave)</span></label><textarea id="napomena" name="napomena" rows="3"></textarea></div>
     </div>
   </fieldset>
@@ -76,6 +76,17 @@
     <p class="muted small">{{ shop.payment }} {{ shop.delivery_note }}</p>
   </fieldset>
 
+  <fieldset class="order-check">
+    <legend>4. Provera</legend>
+    {%- if preview %}
+    <div class="captcha-preview" aria-hidden="true"><span class="captcha-box"></span> Nisam robot <span class="muted small">(hCaptcha)</span></div>
+    {%- else %}
+    <div class="h-captcha" data-captcha="true" data-lang="sr"></div>
+    <p class="field-error" id="err-captcha" hidden>Potvrdite da niste robot.</p>
+    {%- endif %}
+    <p class="muted small">Pre slanja knjiga pozvaćemo vas na upisani telefon da potvrdimo porudžbinu. Knjige se šalju tek posle te potvrde.</p>
+  </fieldset>
+
   {%- if preview %}
   <p class="preview-stamp" role="note">Nije u funkciji — slanje porudžbina još nije uključeno</p>
   {%- else %}
@@ -83,3 +94,6 @@
   <div id="order-result" class="order-result" role="status" hidden></div>
   {%- endif %}
 </{{ tag }}>
+{%- unless preview %}
+<script src="https://web3forms.com/client/script.js" async defer></script>
+{%- endunless %}

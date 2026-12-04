@@ -74,6 +74,22 @@
     result.hidden = false;
     result.scrollIntoView({ behavior: "smooth", block: "center" });
   }
+  // Broj porudžbine, npr. DG-261204-7Q3K (datum + 4 slučajna znaka)
+  function orderNo() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    var abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = "";
+    for (var i = 0; i < 4; i++) r += abc.charAt(Math.floor(Math.random() * abc.length));
+    return "DG-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + r;
+  }
+  function confirmation(no, summary, email) {
+    return "<h3>Hvala! Porudžbina je primljena.</h3>" +
+      "<p>Broj porudžbine: <strong>" + esc(no) + "</strong> — sačuvajte ga.</p>" +
+      "<pre>" + esc(summary) + "</pre>" +
+      "<p><strong>Šta sledi:</strong> u roku od 1–2 radna dana pozvaćemo vas na upisani telefon da potvrdimo porudžbinu" +
+      (email ? ", a potvrdu ćete dobiti i na " + esc(email) : "") +
+      ". Knjige šaljemo poštom tek posle potvrde, a plaćate ih poštaru pri preuzimanju.</p>" +
+      '<p><button type="button" class="btn btn-ghost btn-small" onclick="window.print()">Odštampaj / sačuvaj potvrdu</button></p>';
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   form.addEventListener("submit", function (ev) {
@@ -94,14 +110,29 @@
       return;
     }
 
-    var summary = t.lines.join("\n") +
-      "\nPoštarina: " + fmt(t.ship) +
-      "\nUKUPNO (pouzećem): " + fmt(t.total);
-    form.elements.porudzbina.value = summary;
+    // Provera „nisam robot“ (hCaptcha preko Web3Forms, besplatno)
+    var cap = form.querySelector("textarea[name=h-captcha-response]");
+    var errCap = document.getElementById("err-captcha");
+    if (!isTest && (!cap || !cap.value)) {
+      if (errCap) errCap.hidden = false;
+      showResult("is-error", "Potvrdite da niste robot, pa pošaljite ponovo.");
+      return;
+    }
+    if (errCap) errCap.hidden = true;
 
-    var summaryHtml = "<pre>" + esc(summary) + "</pre>";
+    var no = orderNo();
+    var f = form.elements;
+    var summary = "Porudžbina br. " + no + "\n\n" + t.lines.join("\n") +
+      "\nPoštarina: " + fmt(t.ship) +
+      "\nUKUPNO (pouzećem): " + fmt(t.total) +
+      "\n\nDostava: " + f.ime.value + ", " + f.adresa.value + ", " + f.postanski_broj.value + " " + f.mesto.value +
+      "\nTelefon: " + f.telefon.value;
+    f.porudzbina.value = summary;
+    if (f.subject) f.subject.value = "Porudžbina " + no + " — " + f.ime.value;
+
+    var confirmHtml = confirmation(no, summary, f.email.value);
     if (isTest) {
-      showResult("is-test", "<strong>TEST režim</strong> — porudžbina nije poslata. Ovako bi izgledala:" + summaryHtml);
+      showResult("is-test", "<strong>TEST režim</strong> — porudžbina nije poslata. Kupac bi video ovu potvrdu:" + confirmHtml);
       return;
     }
 
@@ -116,12 +147,13 @@
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (!res.success) throw new Error(res.message || "Greška");
       form.reset(); render();
-      showResult("is-ok", "<strong>Hvala! Porudžbina je primljena.</strong> Uskoro ćemo vas kontaktirati radi potvrde." + summaryHtml);
+      showResult("is-ok", confirmHtml);
     }).catch(function () {
       var mail = form.dataset.email;
       showResult("is-error", "Slanje nije uspelo. Molimo pošaljite porudžbinu na " +
-        '<a href="mailto:' + mail + "?subject=Porud%C5%BEbina%20knjiga&body=" + encodeURIComponent(summary) + '">' + mail + "</a>." + summaryHtml);
+        '<a href="mailto:' + mail + "?subject=" + encodeURIComponent("Porudžbina " + no) + "&body=" + encodeURIComponent(summary) + '">' + mail + "</a>.<pre>" + esc(summary) + "</pre>");
     }).then(function () {
+      if (window.hcaptcha) { try { window.hcaptcha.reset(); } catch (e) {} }
       btn.disabled = false; btn.textContent = "Pošalji porudžbinu";
     });
   });
