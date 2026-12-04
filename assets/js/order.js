@@ -86,7 +86,7 @@
       "<p>Broj porudžbine: <strong>" + esc(no) + "</strong> — sačuvajte ga.</p>" +
       "<pre>" + esc(summary) + "</pre>" +
       "<p><strong>Šta sledi:</strong> u roku od 1–2 radna dana pozvaćemo vas na upisani telefon da potvrdimo porudžbinu" +
-      (email ? ", a potvrdu ćete dobiti i na " + esc(email) : "") +
+      (email ? ", a potvrdu ćemo poslati i na " + esc(email) : "") +
       ". Knjige šaljemo poštom tek posle potvrde, a plaćate ih poštaru pri preuzimanju.</p>" +
       '<p><button type="button" class="btn btn-ghost btn-small" onclick="window.print()">Odštampaj / sačuvaj potvrdu</button></p>';
   }
