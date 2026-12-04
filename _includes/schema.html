@@ -1,0 +1,48 @@
+{%- comment -%} Strukturisani podaci (schema.org) za Google: osoba i knjige. {%- endcomment -%}
+{%- if page.schema_person %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ '/#dejan-grujic' | absolute_url }}",
+  "name": "Dejan Grujić",
+  "alternateName": ["Дејан Грујић", "Dejan Grujic"],
+  "url": "{{ '/' | absolute_url }}",
+  "image": "{{ site.data.biography.photo.src | absolute_url }}",
+  "jobTitle": {% if page.lang == 'en' %}"Writer, radio host and actor"{% else %}"Pisac, radijski voditelj i glumac"{% endif %},
+  "nationality": "RS",
+  "knowsLanguage": "sr",
+  "sameAs": [
+    "https://instagram.com/{{ site.social.instagram }}",
+    "https://twitter.com/{{ site.social.twitter }}",
+    "https://facebook.com/{{ site.social.facebook }}"
+  ],
+  "workExample": [
+    {%- assign bs = site.books | sort: "number" -%}
+    {%- for b in bs %}
+    { "@type": "Book", "name": {{ b.title | jsonify }}, "url": "{{ b.url | absolute_url }}", "datePublished": "{{ b.year }}" }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif %}
+{%- if page.collection == 'books' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": {{ page.title | jsonify }},
+  "url": "{{ page.url | absolute_url }}",
+  "author": { "@type": "Person", "name": "Dejan Grujić", "@id": "{{ '/#dejan-grujic' | absolute_url }}", "url": "{{ '/o-autoru/' | absolute_url }}" },
+  "publisher": { "@type": "Organization", "name": "Liberland" },
+  "datePublished": "{{ page.year }}",
+  "inLanguage": "sr-Latn",
+  "bookFormat": "https://schema.org/Paperback",
+  {%- if page.cover and page.cover != "" %}
+  "image": "{{ page.cover | absolute_url }}",
+  {%- endif %}
+  "isPartOf": { "@type": "BookSeries", "name": "Život na crticu" },
+  "description": {{ page.summary | jsonify }}
+}
+</script>
+{%- endif %}

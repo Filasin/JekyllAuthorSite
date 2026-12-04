@@ -4,7 +4,9 @@ description: >-
   Dejan Grujić — pisac knjiga „Život na crticu“, „Drugi život na crticu“ i
   „Treći život na crticu“, voditelj jutarnjeg programa „Ustanak“ na Radio
   Beogradu 202 i diplomirani glumac.
-author: "Dejan Grujić"
+author:
+  name: "Dejan Grujić"
+  twitter: "voditelj202"
 email: "dgrujic@gmail.com"
 lang: "sr-Latn"
 locale: "sr_RS"
@@ -49,10 +51,17 @@ defaults:
     values:
       layout: book
       en_url: /en/books/
+      seo:
+        type: WebPage
   - scope:
       path: "en"
     values:
       lang: en
+      locale: en_US
+      description: >-
+        Dejan Grujić is a Serbian writer, radio host and actor, author of the
+        book series “Život na crticu” (Life on the Dash), short chronicles of
+        everyday life from the morning programme “Ustanak” on Radio Belgrade 202.
 
 exclude:
   - docs

@@ -9,6 +9,7 @@ script: "latinica"
 price: 899
 available: true
 cover: /assets/img/knjige/zivot-na-crticu.jpg
+image: /assets/img/knjige/zivot-na-crticu.jpg
 cover_back: /assets/img/knjige/zivot-na-crticu-zadnja.jpg
 summary: "Prva knjiga crtica — kratkih, ličnih komentara svakodnevice iz jutarnjeg programa „Ustanak“."
 en_summary: "The first collection of “crtice” — short, personal chronicles of everyday life first presented on the morning programme “Ustanak”."

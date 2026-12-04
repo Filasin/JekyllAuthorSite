@@ -23,11 +23,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
-  {%- if page.lang == 'en' and page.sr_url %}
-  <link rel="alternate" hreflang="sr" href="{{ page.sr_url | absolute_url }}">
-  {%- elsif page.en_url %}
-  <link rel="alternate" hreflang="en" href="{{ page.en_url | absolute_url }}">
+  {%- comment -%} hreflang samo između stvarno istih strana (ne za pojedinačne knjige). {%- endcomment -%}
+  {%- if page.collection != 'books' %}
+  {%- if page.lang == 'en' and page.sr_url %}{% assign sr_href = page.sr_url %}{% assign en_href = page.url %}
+  {%- elsif page.lang != 'en' and page.en_url %}{% assign sr_href = page.url %}{% assign en_href = page.en_url %}
+  {%- else %}{% assign sr_href = nil %}{% endif %}
+  {%- if sr_href %}
+  <link rel="alternate" hreflang="sr" href="{{ sr_href | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ en_href | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ sr_href | absolute_url }}">
   {%- endif %}
+  {%- endif %}
+  {% include schema.html %}
   {% include analytics.html %}
 </head>
 <body class="page-{{ page.body_class | default: 'default' }}">
