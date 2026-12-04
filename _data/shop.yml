@@ -1,6 +1,6 @@
 # Podešavanja porudžbine.
 # enabled: false → na sajtu nema cena, dugmadi „Poruči“ ni strane za porudžbinu.
-enabled: false
+enabled: true
 # coming_soon: true → dok je enabled: false, prikazuje obaveštenje „Poručivanje uskoro počinje“.
 coming_soon: true
 # preview: true → dok je enabled: false, /poruci/ prikazuje IZGLED formulara, jasno označen kao
