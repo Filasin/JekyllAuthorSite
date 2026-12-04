@@ -8,8 +8,8 @@ coming_soon: true
 preview: true
 # TEST režim: dok je test_mode: true ili je web3forms_key prazan,
 # formular ne šalje porudžbine, a na strani stoji jasna oznaka TEST.
-test_mode: true
-web3forms_key: ""        # besplatan ključ sa https://web3forms.com (stiže na e-mail autora)
+test_mode: false
+web3forms_key: "22cb4771-600b-47ed-a389-15e86dfc859e"        # besplatan ključ sa https://web3forms.com (stiže na e-mail autora)
 currency: "RSD"
 
 # Poštarina prema ukupnom broju knjiga u porudžbini.
